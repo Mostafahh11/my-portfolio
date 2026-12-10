@@ -1,0 +1,245 @@
+.resume-page {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.resume-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.resume-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.resume-title {
+  font-size: clamp(32px, 4.4vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  background: var(--heading-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+}
+
+.resume-subtitle {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.resume-summary {
+  padding: 26px 28px;
+}
+
+.resume-summary h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+.resume-summary p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+
+.resume-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: start;
+}
+
+.resume-section {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.resume-section-heading {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.timeline-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timeline-period {
+  font-family: var(--font-mono), monospace;
+  font-size: 12.5px;
+  color: var(--accent);
+}
+
+.timeline-card h3 {
+  font-size: 18.5px;
+  font-weight: 700;
+}
+
+.timeline-org {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.timeline-desc {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.timeline-tag {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(167, 139, 250, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  color: #ddd6fe;
+}
+
+.certs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cert-card {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cert-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.cert-card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.cert-year {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(124, 58, 237, 0.22);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #f3e8ff;
+}
+
+.resume-skills {
+  padding: 26px 28px;
+}
+
+.resume-skills h2 {
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.resume-skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.resume-skill-group h3 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.resume-skills-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (max-width: 768px) {
+  .resume-skill-groups {
+    grid-template-columns: 1fr;
+  }
+}
+
+.resume-skill-chip {
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: rgba(20, 20, 48, 0.85);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+@media (max-width: 900px) {
+  .resume-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .cert-card {
+    flex-wrap: wrap;
+  }
+}
+
+@media print {
+  .cosmic-card {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+    color: #111111 !important;
+  }
+
+  .resume-title {
+    -webkit-text-fill-color: #111111 !important;
+    color: #111111 !important;
+  }
+
+  .resume-summary p,
+  .timeline-desc,
+  .timeline-org,
+  .cert-card p {
+    color: #27272a !important;
+  }
+}

@@ -1,0 +1,46 @@
+.links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  position: relative;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.links a:hover,
+.links a.active {
+  color: var(--accent);
+}
+
+.links a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--gradient);
+  border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+  .links {
+    gap: 10px 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .links a {
+    font-size: 13px;
+  }
+}

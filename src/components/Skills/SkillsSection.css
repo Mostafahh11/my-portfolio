@@ -1,0 +1,122 @@
+.skills-section {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.skills-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+
+.filter-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  background: rgba(15, 15, 36, 0.72);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-pill:hover {
+  color: var(--text-main);
+  border-color: rgba(167, 139, 250, 0.55);
+}
+
+.filter-pill--active {
+  background: var(--gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.skill-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 68px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(15, 15, 36, 0.84);
+  border: 1px solid rgba(167, 139, 250, 0.16);
+  backdrop-filter: blur(12px);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.skill-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow: 0 10px 26px rgba(124, 58, 237, 0.24);
+}
+
+.skill-tile--featured {
+  border-color: rgba(167, 139, 250, 0.68);
+  background: rgba(24, 21, 56, 0.9);
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.36),
+    inset 0 0 16px rgba(167, 139, 250, 0.1);
+}
+
+.skill-tile__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.skill-tile__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.skill-tile__name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f4f4ff;
+  letter-spacing: 0.01em;
+}
+
+.skill-tile__star {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  color: #facc15;
+  display: inline-flex;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.5));
+}
+
+@media (max-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .skill-tile {
+    padding: 14px 12px;
+  }
+
+  .skill-tile__name {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,231 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-main: #05050f;
+  --bg-alt: #0b0b1e;
+  --bg-card: #12122a;
+  --border: #2a2a55;
+  --primary: #7c3aed;
+  --secondary: #4f46e5;
+  --accent: #a78bfa;
+  --text-main: #ffffff;
+  --text-muted: #a0a0c0;
+  --gradient: linear-gradient(120deg, #7c3aed 0%, #9333ea 45%, #c084fc 100%);
+  --heading-gradient: linear-gradient(
+    120deg,
+    #60a5fa 0%,
+    #a78bfa 50%,
+    #c084fc 100%
+  );
+  --page-px: clamp(16px, 5vw, 98px);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  min-height: 100vh;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-image: url("/images/1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+      circle at 20% 20%,
+      rgba(124, 58, 237, 0.14),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(79, 70, 229, 0.14),
+      transparent 45%
+    ),
+    rgba(5, 5, 15, 0.55);
+  pointer-events: none;
+}
+
+/* Shared cosmic buttons (available across every route) */
+.gradient-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  background: var(--gradient);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.gradient-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.42);
+}
+
+.gradient-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.black-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  background: rgba(8, 8, 24, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15.5px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.black-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 22px rgba(124, 58, 237, 0.18);
+}
+
+.black-btn:focus:not(:focus-visible),
+.gradient-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Shared page & section layout */
+.page-shell {
+  min-height: calc(100vh - 96px);
+  padding: 128px var(--page-px) 84px;
+  max-width: 1380px;
+  margin-inline: auto;
+}
+
+.section-block {
+  padding: 72px var(--page-px);
+  max-width: 1380px;
+  margin-inline: auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-title {
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: var(--heading-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+  margin-inline: auto;
+  margin-bottom: 12px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 15.5px;
+  line-height: 1.6;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.cosmic-card {
+  background: rgba(15, 15, 36, 0.78);
+  border: 1px solid rgba(167, 139, 250, 0.18);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  transition: transform 0.25s ease, border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.cosmic-card:hover {
+  border-color: rgba(167, 139, 250, 0.48);
+  box-shadow: 0 12px 32px rgba(124, 58, 237, 0.16);
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    padding-top: 148px;
+    padding-bottom: 64px;
+  }
+
+  .section-block {
+    padding-block: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  body::before {
+    background: rgba(5, 5, 15, 0.68);
+  }
+
+  .gradient-btn,
+  .black-btn {
+    padding: 11px 20px;
+    font-size: 14.5px;
+  }
+}
+
+/* Print support for Resume / CV */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #111111 !important;
+  }
+
+  body::before,
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .page-shell {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}

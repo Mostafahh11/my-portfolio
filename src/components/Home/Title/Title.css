@@ -1,0 +1,62 @@
+.name {
+  margin: 0;              
+  padding: 0;
+  max-width: 540px;
+  position: relative;
+  z-index: 10;
+}
+
+.name h2 {
+  font-family: var(--font-mono), monospace;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.85);  
+  margin: 0 0 12px;
+}
+
+.hero-name {
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(48px, 5.5vw, 76px);
+  line-height: 1.05;
+  margin: 0 0 24px;
+}
+
+.FirstName,
+.secoundName {
+  display: block;          
+}
+
+.FirstName {
+  color: #fff;
+  text-shadow: none;     
+}
+
+.secoundName {
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  width: fit-content;
+}
+
+.bio {
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0;
+  margin: 0;
+  text-wrap: pretty;
+}
+@media (max-width: 768px) {
+  .bio {
+    font-size: 16px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
+  }
+
+  .hero-name {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+}
