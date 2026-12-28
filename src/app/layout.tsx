@@ -17,9 +17,24 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+   metadataBase: new URL(
+    "https://my-portfolio-mostafahh11.vercel.app"
+  ),
   title: "Mostafa Hassan | Mobile, AI & Full-Stack Portfolio",
   description:
     "Portfolio of Mostafa Hassan — Mobile Developer, AI Engineer, Data Analyst, and Full-Stack Web Developer.",
+  openGraph:{
+    title:"Mostafa Hassan | Mobile, AI & Full-Stack Portfolio",
+    description: "Portfolio of Mostafa Hassan — Mobile Developer, AI Engineer, Data Analyst, and Full-Stack Web Developer.",
+    images:[{
+      url: "/images/stars.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Mostafa porfolio",
+    }],
+     type: "website",
+  }
+
 };
 
 export default async function RootLayout({
