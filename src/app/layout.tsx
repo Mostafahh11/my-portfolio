@@ -30,9 +30,11 @@ export const metadata: Metadata = {
       url: "/images/stars.jpeg",
         width: 1200,
         height: 630,
-        alt: "Mostafa porfolio",
+        alt: "Mostafa portfolio",
     }],
      type: "website",
+     siteName:'portfolio',
+     
   }
 
 };
